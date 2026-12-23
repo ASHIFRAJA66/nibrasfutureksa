@@ -13,56 +13,61 @@
     });
   }
 
-  /* ---------- motion: header shadow, progress line, reveal on scroll ---------- */
-  var root = document.documentElement, topBar = document.querySelector(".top");
-  var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var bar = null, ticking = false;
-  if (!calm) {
-    bar = document.createElement("div");
-    bar.className = "prog";
-    bar.setAttribute("aria-hidden", "true");
-    document.body.appendChild(bar);
-  }
-  function onScroll() {
-    ticking = false;
-    var y = window.pageYOffset || root.scrollTop || 0;
-    if (topBar) topBar.classList[y > 24 ? "add" : "remove"]("scrolled");
-    if (bar) {
-      var h = root.scrollHeight - window.innerHeight;
-      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0).toFixed(4) + ")";
+  // Keep the mobile menu dismissible, including when a link stays on this page.
+  if (btn && nav) {
+    function closeMenu() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
     }
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(onScroll); }
-  }, { passive: true });
-  onScroll();
-
-  if (!calm && "IntersectionObserver" in window) {
-    root.classList.add("anim");
-    var GRID = ".svc, .card, .step, .wk, .ba, .doc, .faq details";
-    var picks = document.querySelectorAll("main .head-row, main .kicker, main h2, main .sub, main .chips, main .also, main .note2, main .form, main .info, main .map, main .empty, main .coverimg, main .block, main .side > *, main .svc, main .card, main .step, main .wk, main .ba, main .doc, main .faq details");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        io.unobserve(el);
-        el.classList.add("in");
-        setTimeout(function () { el.classList.remove("rv", "in", "d1", "d2", "d3"); }, 1300);
-      });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
-    var vh = window.innerHeight || 800;
-    Array.prototype.forEach.call(picks, function (el) {
-      if (el.closest(".hero, .page-hero")) return;            // these have their own entrance
-      if (el.parentElement && el.parentElement.closest(".rv")) return; // a parent already animates
-      if (!el.hidden && el.getBoundingClientRect().top < vh) return;   // already on screen: leave it alone
-      el.classList.add("rv");
-      if (el.matches(GRID) && el.parentElement) {
-        var i = Array.prototype.indexOf.call(el.parentElement.children, el) % 4;
-        if (i) el.classList.add("d" + i);
+    nav.addEventListener('click',closeMenu);
+    document.addEventListener('click',function(e){
+      if (!btn.contains(e.target) && !nav.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown',function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        closeMenu();
+        btn.focus();
       }
-      io.observe(el);
+    });
+    document.querySelector('.top').addEventListener('focusout',function(e){
+      if (e.relatedTarget && !this.contains(e.relatedTarget)) closeMenu();
     });
   }
+
+  // On phones, show the contact bar once the primary actions have scrolled away.
+  var dock = document.querySelector('.float');
+  var intro = document.querySelector('.hero .cta, .page-hero .cta, .page-hero');
+  if (dock && intro) {
+    var mobile = window.matchMedia('(max-width: 800px)');
+    var queued = false;
+    function updateDock(){
+      queued = false;
+      var editing = document.activeElement && document.activeElement.matches('input, textarea, select');
+      var enquiry = document.querySelector('.wa-form');
+      var inForm = false;
+      if (enquiry) {
+        var r = enquiry.getBoundingClientRect();
+        inForm = r.top < window.innerHeight - 40 && r.bottom > 68;
+      }
+      dock.hidden = !mobile.matches || editing || inForm || intro.getBoundingClientRect().bottom > 68;
+    }
+    function schedule(){
+      if (!queued) { queued = true; window.requestAnimationFrame(updateDock); }
+    }
+    ['scroll','resize','pageshow','focusin','focusout'].forEach(function(name){
+      window.addEventListener(name,schedule,{passive:true});
+    });
+    updateDock();
+  }
+
+  // Play only the clip the visitor has chosen.
+  var videos = document.querySelectorAll('video');
+  videos.forEach(function(v){
+    v.addEventListener('play',function(){
+      videos.forEach(function(other){ if (other !== v) other.pause(); });
+    });
+  });
+
 
   /* ---------- hide pictures that fail to load ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("img.photo"), function (img) {
@@ -127,12 +132,29 @@
         var label = el.getAttribute("data-l");
         if (el.type === "checkbox") { if (el.checked) lines.push(label); return; }
         var v = (el.value || "").replace(/\s+/g, " ").trim().slice(0, 600);
-        if (el.required && !v) { ok = false; el.classList.add("bad"); return; }
+        if ((el.required && !v) || !el.validity.valid) {
+          ok = false;
+          el.classList.add('bad');
+          el.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        el.removeAttribute('aria-invalid');
         el.classList.remove("bad");
         if (v) lines.push(label + ": " + v);
       });
       var err = f.querySelector(".err"), after = f.querySelector(".after");
-      if (!ok) { if (err) err.hidden = false; return; }
+      if (after) after.hidden = true;
+      if (!ok) {
+        var first = f.querySelector('.bad');
+        if (err) {
+          if (!err.dataset.defaultText) err.dataset.defaultText = err.textContent;
+          err.textContent = first.type === 'number' ?
+            (AR ? 'أدخل عدداً صحيحاً من 1 إلى 999.' : 'Enter a whole number from 1 to 999.') : err.dataset.defaultText;
+          err.hidden = false;
+        }
+        first.focus();
+        return;
+      }
       if (err) err.hidden = true;
       lines.push("", "— nibrasfutureksa.com");
       var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -140,8 +162,14 @@
       if (w) { try { w.opener = null; } catch (x) {} } else { location.href = url; }
       if (after) after.hidden = false;
     });
-    Array.prototype.forEach.call(f.querySelectorAll("[required]"), function (el) {
-      el.addEventListener("input", function () { el.classList.remove("bad"); });
+    Array.prototype.forEach.call(f.querySelectorAll("[data-l]"), function (el) {
+      el.addEventListener("input", function () {
+        el.classList.remove('bad');
+        el.removeAttribute('aria-invalid');
+        var err = f.querySelector('.err'), after = f.querySelector('.after');
+        if (err && !f.querySelector('.bad')) err.hidden = true;
+        if (after) after.hidden = true;
+      });
     });
   });
 

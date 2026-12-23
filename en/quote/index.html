@@ -2,8 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Request a heavy equipment repair quotation | Nebras Afaq Al-Mustaqbal</title>
 <meta name="description" content="Request a quotation to repair your excavator, loader, backhoe or generator via WhatsApp. Workshop in Riyadh Industrial Area.">
@@ -22,11 +22,9 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<link rel="preload" as="font" crossorigin href="/assets/fonts/barlow.woff2" type="font/woff2">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<script src="/assets/site.js?v=7" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nibrasfutureksa.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Request a quote", "item": "https://nibrasfutureksa.com/en/quote/"}]}</script>
 </head>
 <body>
@@ -38,10 +36,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/en/"><span class="mark"><svg><use href="#i-gear"/></svg></span><span class="bt">Nebras Afaq Al-Mustaqbal</span></a>
+    <a class="brand" href="/en/"><svg class="badge" aria-hidden="true" viewBox="0 0 50 50"><path fill="currentColor" d="M20 1h10l1 5 4 2 4.5-3 6 6-3 4.5 2 4L49 20v10l-5 1-2 4 3 4.5-6 6-4.5-3-4 2L30 49H20l-1-5-4-2-4.5 3-6-6 3-4.5-2-4L1 30V20l5-1 2-4-3-4.5 6-6 4.5 3 4-2Z"/><path fill="#111417" d="M11 36l5-22h6l7 12 2.8-12H39l-5 22h-6l-7-12-2.8 12Z"/></svg><span>Nebras<small>Afaq Al-Mustaqbal</small></span></a>
     <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="nav" id="nav"><a href="/en/services/">Services</a><a href="/en/machines/">Machines</a><a href="/en/gallery/">Our work</a><a href="/en/companies/">For companies</a><a href="/en/tips/">Tips</a><a href="/en/faq/">FAQ</a><a href="/en/quote/" aria-current="page">Get a quote</a><a href="/en/#contact">Contact</a></nav>
-    <a class="lang" href="/quote/" hreflang="ar" lang="ar">العربية</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/en/">Home</a>
+      <a href="/en/services/">Services</a>
+      <a href="/en/machines/">Equipment</a>
+      <a href="/en/gallery/">Our work</a>
+      <a href="/en/companies/">Companies</a>
+      <a href="/en/#contact">Contact</a>
+      <a href="/en/quote/" class="extra" aria-current="page">Request a quote</a>
+      <a href="/en/tips/" class="extra">Maintenance tips</a>
+      <a href="/en/faq/" class="extra">FAQ</a>
+    </nav>
+    <a class="lang" href="/quote/" hreflang="ar" lang="ar"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>العربية</a>
+    <a class="phone" href="tel:+966559670724" aria-label="Call 055 967 0724"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ph"/></svg><bdi dir="ltr">055 967 0724</bdi></a>
   </div>
 </header>
 <div class="status" id="status" hidden><div class="wrap"><span class="dot"></span><span class="st"></span><span class="hrs">Sat–Thu: 7:00 AM – 12:00 PM & 2:00 – 7:30 PM · Fri closed</span></div></div>
@@ -51,17 +60,17 @@
   <h1>Request a quotation</h1><p class="lead">Tell us the machine and the work needed, and WhatsApp opens with a ready message. We'll reply with a quotation as soon as we can.</p>
 </div></div><section class="alt"><div class="wrap"><form class="form narrow wa-form" data-title="Quotation request" novalidate>
   <div><label for="qName">Name or company <i>*</i></label><input id="qName" autocomplete="organization" maxlength="70" required data-l="Name / company"></div>
-  <div><label for="qType">Machine type <i>*</i></label><select id="qType" required data-l="Machine"><option value=""></option><option>Excavator</option><option>Wheel loader</option><option>Backhoe loader (JCB)</option><option>Generator</option><option>Engine only</option><option>Hydraulic cylinder only</option><option>Bulldozer / grader</option><option>Other</option></select></div>
-  <div><label for="qMake">Make and model</label><input id="qMake" maxlength="60" data-l="Make / model"></div>
+  <div><label for="qType">Machine type <i>*</i></label><select id="qType" required data-l="Machine"><option value="">Select a machine</option><option>Excavator</option><option>Wheel loader</option><option>Backhoe loader (JCB)</option><option>Generator</option><option>Engine only</option><option>Hydraulic cylinder only</option><option>Bulldozer / grader</option><option>Other</option></select></div>
+  <div><label for="qMake">Make and model</label><input id="qMake" dir="auto" maxlength="60" data-l="Make / model"></div>
   <div><label for="qQty">Number of machines</label><input id="qQty" type="number" min="1" max="999" inputmode="numeric" data-l="Quantity"></div>
   <div class="full"><label for="qWork">Work needed <i>*</i></label><textarea id="qWork" maxlength="600" required data-l="Work needed"></textarea></div>
   <div><label for="qWhere">Where</label><select id="qWhere" data-l="Where"><option>In the workshop</option><option>At our site</option><option>Not decided</option></select></div>
   <div><label for="qCity">City or district</label><input id="qCity" maxlength="50" data-l="City / district"></div>
   <label class="check full"><input type="checkbox" data-l="🧾 We need a tax invoice"> We need a tax invoice</label>
-  <div class="full err" hidden>Please fill in the required fields (*) first.</div>
+  <div class="full err" role="alert" hidden>Please fill in the required fields (*) first.</div>
   <div class="full"><button type="submit" class="btn b-wa"><svg><use href="#i-wa"/></svg><span>Send request via WhatsApp</span></button></div>
-  <div class="full after" hidden>WhatsApp is open. Press send; you can attach photos of the machine in the same chat.</div>
-  <p class="full privacy">Nothing is saved on this site; the request opens in WhatsApp and you send it yourself. <a href="/en/privacy/">Privacy</a></p>
+  <div class="full after" role="status" hidden>WhatsApp is open. Press send. You can add photos in the same chat.</div>
+  <p class="full privacy">You review and send the request in WhatsApp. This site saves no form details. <a href="/en/privacy/">Privacy</a></p>
 </form>
 <p class="sub center">The final price is set after inspecting the machine, and we send it to you in writing before any work starts.</p></div></section>
 <section id="contact" class="contact dark">
@@ -105,12 +114,9 @@
   <div class="wrap legal">
     <span>C.R. (Unified National No.): <span class="ltr">7053494162</span> &nbsp;·&nbsp; VAT No.: <span class="ltr">314591540700003</span></span><br>
     <span>© 2026 Nebras Afaq Al-Mustaqbal Company · Riyadh, Saudi Arabia</span><br>
-    <span>Independent workshop. Brand names belong to their owners. · Illustrative photos: Unsplash</span>
+    <span>Independent workshop. Brand names belong to their owners. Equipment illustrations include stock and AI-generated images.</span>
   </div>
 </footer>
-<div class="float">
-  <a class="f-call" href="tel:+966559670724" aria-label="Call us"><svg><use href="#i-ph"/></svg></a>
-  <a class="f-wa" href="https://wa.me/966559670724" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-</div>
+<div class="float" hidden><a class="f-call" href="tel:+966559670724"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ph"/></svg>Call workshop</a><a class="f-wa" href="https://wa.me/966559670724" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>WhatsApp</a></div>
 </body>
 </html>

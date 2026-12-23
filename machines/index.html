@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>المعدات التي نصلحها: حفارات، شيولات، بوكلين، مولدات | نبراس آفاق المستقبل</title>
 <meta name="description" content="ورشة في الرياض لإصلاح الحفارات والشيولات والبوكلين (JCB) والمولدات من جميع الماركات.">
@@ -22,11 +22,9 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<link rel="preload" as="font" crossorigin href="/assets/fonts/cairo.woff2" type="font/woff2">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<script src="/assets/site.js?v=7" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://nibrasfutureksa.com/"}, {"@type": "ListItem", "position": 2, "name": "المعدات", "item": "https://nibrasfutureksa.com/machines/"}]}</script>
 </head>
 <body>
@@ -38,10 +36,21 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="mark"><svg><use href="#i-gear"/></svg></span><span class="bt">نبراس آفاق المستقبل</span></a>
+    <a class="brand" href="/"><svg class="badge" aria-hidden="true" viewBox="0 0 50 50"><path fill="currentColor" d="M20 1h10l1 5 4 2 4.5-3 6 6-3 4.5 2 4L49 20v10l-5 1-2 4 3 4.5-6 6-4.5-3-4 2L30 49H20l-1-5-4-2-4.5 3-6-6 3-4.5-2-4L1 30V20l5-1 2-4-3-4.5 6-6 4.5 3 4-2Z"/><path fill="#111417" d="M11 36l5-22h6l7 12 2.8-12H39l-5 22h-6l-7-12-2.8 12Z"/></svg><span>نبراس<small>آفاق المستقبل</small></span></a>
     <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="nav" id="nav"><a href="/services/">الخدمات</a><a href="/machines/" aria-current="page">المعدات</a><a href="/gallery/">أعمالنا</a><a href="/companies/">للشركات</a><a href="/tips/">نصائح</a><a href="/faq/">الأسئلة</a><a href="/quote/">عرض سعر</a><a href="/#contact">تواصل</a></nav>
-    <a class="lang" href="/en/machines/" hreflang="en" lang="en">English</a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+      <a href="/">الرئيسية</a>
+      <a href="/services/">الخدمات</a>
+      <a href="/machines/" aria-current="page">المعدات</a>
+      <a href="/gallery/">أعمالنا</a>
+      <a href="/companies/">للشركات</a>
+      <a href="/#contact">تواصل معنا</a>
+      <a href="/quote/" class="extra">طلب عرض سعر</a>
+      <a href="/tips/" class="extra">نصائح الصيانة</a>
+      <a href="/faq/" class="extra">الأسئلة الشائعة</a>
+    </nav>
+    <a class="lang" href="/en/machines/" hreflang="en" lang="en"><svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
+    <a class="phone" href="tel:+966559670724" aria-label="اتصل بنا 055 967 0724"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ph"/></svg><bdi dir="ltr">055 967 0724</bdi></a>
   </div>
 </header>
 <div class="status" id="status" hidden><div class="wrap"><span class="dot"></span><span class="st"></span><span class="hrs">السبت–الخميس: 7:00 ص – 12:00 م و 2:00 – 7:30 م · الجمعة مغلق</span></div></div>
@@ -52,7 +61,7 @@
   <a class="btn b-wa" href="https://wa.me/966559670724" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg><span>راسلنا واتساب</span></a>
   <a class="btn b-call" href="tel:+966559670724"><svg><use href="#i-ph"/></svg><span class="ltr">055 967 0724</span></a>
 </div>
-</div></div><section><div class="wrap"><div class="grid2"><a class="svc" href="/machines/excavators/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="https://images.unsplash.com/photo-1583024011792-b165975b52f5?auto=format&fit=crop&w=800&q=70"><div class="in"><h3>الحفارات</h3><p>المحرك، الطرمبة الرئيسية، الدوران، بساتم البوم والذراع، الجنزير.</p><span class="go">التفاصيل ←</span></div></a><a class="svc" href="/machines/wheel-loaders/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="https://images.unsplash.com/photo-1751054786365-4b02b690d301?auto=format&fit=crop&w=800&q=70"><div class="in"><h3>الشيولات</h3><p>المحرك، القير، بساتم الرفع والقلب، بنوز المفصل، البكت.</p><span class="go">التفاصيل ←</span></div></a><a class="svc" href="/machines/backhoe-loaders/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="https://images.unsplash.com/photo-1762291270825-0a49ab389d05?auto=format&fit=crop&w=800&q=70"><div class="in"><h3>البوكلين (باك هو)</h3><p>اللودر الأمامي والحفار الخلفي: البساتم، البنوز، القير، الأكسات.</p><span class="go">التفاصيل ←</span></div></a><a class="svc" href="/machines/generators/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="https://images.unsplash.com/photo-1780445392484-38a4852a1fd8?auto=format&fit=crop&w=800&q=70"><div class="in"><h3>المولدات</h3><p>المولدات الكبيرة بمحركات 6 و8 سلندر: عمرة وإصلاح.</p><span class="go">التفاصيل ←</span></div></a></div>
+</div></div><section><div class="wrap"><div class="grid2"><a class="svc" href="/machines/excavators/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="/assets/work/onsite-excavator.jpg"><div class="in"><h3>الحفارات</h3><p>المحرك، الطرمبة الرئيسية، الدوران، بساتم البوم والذراع، الجنزير.</p><span class="go">التفاصيل ←</span></div></a><a class="svc" href="/machines/wheel-loaders/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="https://images.unsplash.com/photo-1751054786365-4b02b690d301?auto=format&fit=crop&w=800&q=70"><div class="in"><h3>الشيولات</h3><p>المحرك، القير، بساتم الرفع والقلب، بنوز المفصل، البكت.</p><span class="go">التفاصيل ←</span></div></a><a class="svc" href="/machines/backhoe-loaders/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="https://images.unsplash.com/photo-1762291270825-0a49ab389d05?auto=format&fit=crop&w=800&q=70"><div class="in"><h3>البوكلين (باك هو)</h3><p>اللودر الأمامي والحفار الخلفي: البساتم، البنوز، القير، الأكسات.</p><span class="go">التفاصيل ←</span></div></a><a class="svc" href="/machines/generators/"><img class="photo" loading="lazy" alt="" width="800" height="500" src="/assets/generator.webp"><div class="in"><h3>المولدات</h3><p>المولدات الكبيرة بمحركات 6 و8 سلندر: عمرة وإصلاح.</p><span class="go">التفاصيل ←</span></div></a></div>
 <div class="also">البلدوزرات، القريدرات، الرصاصات، الرافعات الشوكية والمعدات الثقيلة الأخرى: راسلنا واسأل.</div></div></section><section class="dark"><div class="wrap">
   <div class="head-row"><div><div class="kicker">جاهزون للعمل</div>
   <h2>أرسل لنا العطل واحصل على رد اليوم</h2>
@@ -75,12 +84,9 @@
   <div class="wrap legal">
     <span>السجل التجاري (الرقم الوطني الموحد): <span class="ltr">7053494162</span> &nbsp;·&nbsp; الرقم الضريبي: <span class="ltr">314591540700003</span></span><br>
     <span>© 2026 شركة نبراس آفاق المستقبل · الرياض، المملكة العربية السعودية</span><br>
-    <span>ورشة مستقلة. أسماء الماركات ملك لأصحابها. · الصور التوضيحية: Unsplash</span>
+    <span>ورشة مستقلة. أسماء الماركات ملك لأصحابها. · بعض الصور التوضيحية للمعدات مولّدة بالذكاء الاصطناعي</span>
   </div>
 </footer>
-<div class="float">
-  <a class="f-call" href="tel:+966559670724" aria-label="اتصل بنا"><svg><use href="#i-ph"/></svg></a>
-  <a class="f-wa" href="https://wa.me/966559670724" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-</div>
+<div class="float" hidden><a class="f-call" href="tel:+966559670724"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ph"/></svg>اتصل بالورشة</a><a class="f-wa" href="https://wa.me/966559670724" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>واتساب</a></div>
 </body>
 </html>
